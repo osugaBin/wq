@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#103b33">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#103b33">
-<link rel="preload" as="image" href="assets/sabah-sea.webp" imagesrcset="assets/sabah-sea-960.webp 960w, assets/sabah-sea.webp 1599w" imagesizes="(max-width:900px) 100vw, 44vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/sabah-sea.webp" imagesrcset="assets/sabah-sea-640.webp 640w, assets/sabah-sea-960.webp 960w, assets/sabah-sea-1280.webp 1280w, assets/sabah-sea.webp 1599w" imagesizes="(max-width:900px) 100vw, 44vw" fetchpriority="high">
 <link rel="icon" href="data:,">
 <title data-zh="WorldQuest马来西亚研学资源网">WorldQuest Malaysia Study Tour Resources</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -396,7 +396,7 @@ html[lang="en"] .hot-chip{font-size:min(13px,3.2vw);letter-spacing:-.01em}
 .sr-empty p{margin:6px 0 14px;color:var(--muted);font-size:14px}
 .sr-empty .hot-row{margin:0 auto}
 /* toast + back to top + float hide */
-#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:var(--green);color:#f3ecd9;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:92vw;text-align:center;box-shadow:0 10px 28px rgba(11,46,40,.4)}
+#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:300;background:var(--green);color:#f3ecd9;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:92vw;text-align:center;box-shadow:0 10px 28px rgba(11,46,40,.4)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toTop{position:fixed;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:#fff;color:var(--green);border:1.5px solid var(--line);font-weight:700;font-size:17px;border-radius:999px;width:44px;height:44px;padding:0;box-shadow:0 8px 24px rgba(11,46,40,.22)}
 #toTop[hidden]{display:none}
@@ -563,7 +563,11 @@ html[lang="en"] .coop-register h4{font-family:Newsreader,serif}
 .coop-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .coop-actions .btn{flex:1;min-width:150px;min-height:52px;background:var(--green);color:#f3ecd9;border-color:var(--green);text-align:center}
 .coop-actions .btn-mail{background:#fff;color:var(--teal);border:1.5px solid var(--teal);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.copy-msg{display:block;margin-top:10px;font-size:13px;color:var(--teal);min-height:1em}
+.coop-status{margin-top:14px;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(29,107,93,.45);background:#eef4ee;color:var(--ink);font-size:14px;line-height:1.65;word-break:break-word}
+.coop-status[hidden]{display:none}
+.coop-status b{display:block;font-size:15.5px;color:var(--green);margin-bottom:2px}
+.coop-status.warn{border-color:rgba(194,161,92,.7);background:#fbf3df}
+.coop-status.warn b{color:#8a6d2f}
 .team-line .tl{display:grid;grid-template-columns:5em 1fr;column-gap:.4em}
 html[lang="en"] .team-line .tl{grid-template-columns:7.4em 1fr}
 .team-line .tl b{white-space:nowrap}
@@ -1387,6 +1391,7 @@ img{forced-color-adjust:none}
 html{background:#f6f3ec}
 body{background:var(--cream);color:var(--ink)}
 }
+.barriers .team-line{margin-top:0}
 </style>
 
 </head>
@@ -1394,7 +1399,7 @@ body{background:var(--cream);color:var(--ink)}
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-white.webp"><img decoding="async" src="assets/logo-animated-white.gif" alt="WorldQuest" width="559" height="357"></picture><span class="brand-text"><span class="bt1" data-zh="马来西亚">Malaysia</span><span class="bt2" data-zh="专业研学平台">Specialist Study‑Tour Platform</span></span></div>
+    <div class="brand"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-white.webp"><img decoding="async" src="assets/logo-animated-white.webp" alt="WorldQuest" width="559" height="357"></picture><span class="brand-text"><span class="bt1" data-zh="马来西亚">Malaysia</span><span class="bt2" data-zh="专业研学平台">Specialist Study‑Tour Platform</span></span></div>
     <div class="lang-toggle" role="group" aria-label="Language / 语言">
       <button type="button" id="langZh" aria-pressed="true">中文</button><button type="button" id="langEn" aria-pressed="false">EN</button>
     </div>
@@ -1423,7 +1428,7 @@ body{background:var(--cream);color:var(--ink)}
       </div>
     </div>
     <div class="hero-media">
-      <img decoding="async" loading="eager" fetchpriority="high" width="1599" height="963" src="assets/sabah-sea.webp" srcset="assets/sabah-sea-960.webp 960w, assets/sabah-sea.webp 1599w" sizes="(max-width:900px) 100vw, 44vw" alt="Turquoise sea and forested islands off Kota Kinabalu, Sabah">
+      <img decoding="async" loading="eager" fetchpriority="high" width="1599" height="963" src="assets/sabah-sea.webp" srcset="assets/sabah-sea-640.webp 640w, assets/sabah-sea-960.webp 960w, assets/sabah-sea-1280.webp 1280w, assets/sabah-sea.webp 1599w" sizes="(max-width:900px) 100vw, 44vw" alt="Turquoise sea and forested islands off Kota Kinabalu, Sabah">
       <p class="hero-cap" data-zh="沙巴海岛 · 东马生态科普旗舰现场">Sabah islands · eco‑science flagship</p>
     </div>
   </div>
@@ -1469,83 +1474,83 @@ body{background:var(--cream);color:var(--ink)}
   </div>
   <div class="review-track" id="reviewTrack">
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-newyear-group.webp" data-cap-zh="独中新春大合影 · 中马学生同框" data-cap-en="Independent School · New Year Portrait"><img loading="lazy" decoding="async" src="assets/thumb-review2-newyear-group.webp" alt="独中新春大合影 · 中马学生同框" width="680" height="417" style="object-position:50% 42%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-newyear-group.webp" data-cap-zh="独中新春大合影 · 中马学生同框" data-cap-en="Independent School · New Year Portrait"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-newyear-group.webp" srcset="assets/thumb-review2-newyear-group-480.webp 480w, assets/thumb-review2-newyear-group.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="独中新春大合影 · 中马学生同框" width="680" height="417" style="object-position:50% 42%"></button>
           <figcaption data-zh="&lt;b&gt;独中新春大合影 · 中马学生同框&lt;/b&gt;"><b>Independent School · New Year Portrait</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-painting-class.webp" data-cap-zh="共绘课堂 · 中马学生结对创作" data-cap-en="Painting Together · Paired Creation"><img loading="lazy" decoding="async" src="assets/thumb-review2-painting-class.webp" alt="共绘课堂 · 中马学生结对创作" width="680" height="394" style="object-position:40% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-painting-class.webp" data-cap-zh="共绘课堂 · 中马学生结对创作" data-cap-en="Painting Together · Paired Creation"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-painting-class.webp" srcset="assets/thumb-review2-painting-class-480.webp 480w, assets/thumb-review2-painting-class.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="共绘课堂 · 中马学生结对创作" width="680" height="394" style="object-position:40% 50%"></button>
           <figcaption data-zh="&lt;b&gt;共绘课堂 · 中马学生结对创作&lt;/b&gt;"><b>Painting Together · Paired Creation</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-fu-works.webp" data-cap-zh="福字作品合影 · 亲手写下的祝福" data-cap-en="“Fu” Works · Handmade Blessings"><img loading="lazy" decoding="async" src="assets/thumb-review2-fu-works.webp" alt="福字作品合影 · 亲手写下的祝福" width="680" height="408" style="object-position:50% 46%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-fu-works.webp" data-cap-zh="福字作品合影 · 亲手写下的祝福" data-cap-en="“Fu” Works · Handmade Blessings"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-fu-works.webp" srcset="assets/thumb-review2-fu-works-480.webp 480w, assets/thumb-review2-fu-works.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="福字作品合影 · 亲手写下的祝福" width="680" height="408" style="object-position:50% 46%"></button>
           <figcaption data-zh="&lt;b&gt;福字作品合影 · 亲手写下的祝福&lt;/b&gt;"><b>“Fu” Works · Handmade Blessings</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-campus-entry.webp" data-cap-zh="进校交流 · 走进华文独中" data-cap-en="Campus Visit · Independent School"><img loading="lazy" decoding="async" src="assets/thumb-review2-campus-entry.webp" alt="进校交流 · 走进华文独中" width="680" height="385" style="object-position:46% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-campus-entry.webp" data-cap-zh="进校交流 · 走进华文独中" data-cap-en="Campus Visit · Independent School"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-campus-entry.webp" srcset="assets/thumb-review2-campus-entry-480.webp 480w, assets/thumb-review2-campus-entry.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="进校交流 · 走进华文独中" width="680" height="385" style="object-position:46% 50%"></button>
           <figcaption data-zh="&lt;b&gt;进校交流 · 走进华文独中&lt;/b&gt;"><b>Campus Visit · Independent School</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review5-intl-highfive.webp" data-cap-zh="国际学校课堂 · 与外教击掌" data-cap-en="International School · A High‑Five Moment"><img loading="lazy" decoding="async" src="assets/thumb-review5-intl-highfive.webp" alt="国际学校课堂里外教与学生击掌庆祝" width="680" height="510" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review5-intl-highfive.webp" data-cap-zh="国际学校课堂 · 与外教击掌" data-cap-en="International School · A High‑Five Moment"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review5-intl-highfive.webp" srcset="assets/thumb-review5-intl-highfive-480.webp 480w, assets/thumb-review5-intl-highfive.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="国际学校课堂里外教与学生击掌庆祝" width="680" height="510" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;国际学校课堂 · 与外教击掌&lt;/b&gt;"><b>International School · A High‑Five Moment</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review5-intl-science.webp" data-cap-zh="国际学校科学课 · 动手实验" data-cap-en="International School · Hands‑On Science"><img loading="lazy" decoding="async" src="assets/thumb-review5-intl-science.webp" alt="国际学校科学课上外教指导学生动手实验" width="680" height="510" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review5-intl-science.webp" data-cap-zh="国际学校科学课 · 动手实验" data-cap-en="International School · Hands‑On Science"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review5-intl-science.webp" srcset="assets/thumb-review5-intl-science-480.webp 480w, assets/thumb-review5-intl-science.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="国际学校科学课上外教指导学生动手实验" width="680" height="510" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;国际学校科学课 · 动手实验&lt;/b&gt;"><b>International School · Hands‑On Science</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review4-intl-classroom.webp" data-cap-zh="国际学校课堂 · 外教贴身辅导" data-cap-en="International School · Teacher Coaching"><img loading="lazy" decoding="async" src="assets/thumb-review4-intl-classroom.webp" alt="国际学校课堂 · 外教贴身辅导" width="680" height="510" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review4-intl-classroom.webp" data-cap-zh="国际学校课堂 · 外教贴身辅导" data-cap-en="International School · Teacher Coaching"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review4-intl-classroom.webp" srcset="assets/thumb-review4-intl-classroom-480.webp 480w, assets/thumb-review4-intl-classroom.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="国际学校课堂 · 外教贴身辅导" width="680" height="510" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;国际学校课堂 · 外教贴身辅导&lt;/b&gt;"><b>International School · Teacher Coaching</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review4-intl-badminton.webp" data-cap-zh="国际学校体育课 · 羽毛球初体验" data-cap-en="International School · Badminton Class"><img loading="lazy" decoding="async" src="assets/thumb-review4-intl-badminton.webp" alt="国际学校体育课 · 羽毛球初体验" width="680" height="510" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review4-intl-badminton.webp" data-cap-zh="国际学校体育课 · 羽毛球初体验" data-cap-en="International School · Badminton Class"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review4-intl-badminton.webp" srcset="assets/thumb-review4-intl-badminton-480.webp 480w, assets/thumb-review4-intl-badminton.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="国际学校体育课 · 羽毛球初体验" width="680" height="510" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;国际学校体育课 · 羽毛球初体验&lt;/b&gt;"><b>International School · Badminton Class</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review4-language-graduation.webp" data-cap-zh="语言学校结业合影 · 笑脸相迎" data-cap-en="Language School · Graduation Day"><img loading="lazy" decoding="async" src="assets/thumb-review4-language-graduation.webp" alt="语言学校结业合影 · 笑脸相迎" width="680" height="510" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review4-language-graduation.webp" data-cap-zh="语言学校结业合影 · 笑脸相迎" data-cap-en="Language School · Graduation Day"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review4-language-graduation.webp" srcset="assets/thumb-review4-language-graduation-480.webp 480w, assets/thumb-review4-language-graduation.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="语言学校结业合影 · 笑脸相迎" width="680" height="510" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;语言学校结业合影 · 笑脸相迎&lt;/b&gt;"><b>Language School · Graduation Day</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-village-welcome.webp" data-cap-zh="村落欢迎仪式 · 鼓乐相迎" data-cap-en="Village Welcome · Drums &amp; Flowers"><img loading="lazy" decoding="async" src="assets/thumb-review2-village-welcome.webp" alt="村落欢迎仪式 · 鼓乐相迎" width="680" height="399" style="object-position:42% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-village-welcome.webp" data-cap-zh="村落欢迎仪式 · 鼓乐相迎" data-cap-en="Village Welcome · Drums &amp; Flowers"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-village-welcome.webp" srcset="assets/thumb-review2-village-welcome-480.webp 480w, assets/thumb-review2-village-welcome.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="村落欢迎仪式 · 鼓乐相迎" width="680" height="399" style="object-position:42% 50%"></button>
           <figcaption data-zh="&lt;b&gt;村落欢迎仪式 · 鼓乐相迎&lt;/b&gt;"><b>Village Welcome · Drums &amp; Flowers</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-village-batik-group.webp" data-cap-zh="村落蜡染合影 · 与村民共创共影" data-cap-en="Village Batik · Group Portrait"><img loading="lazy" decoding="async" src="assets/thumb-review2-village-batik-group.webp" alt="村落蜡染合影 · 与村民共创共影" width="680" height="453" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-village-batik-group.webp" data-cap-zh="村落蜡染合影 · 与村民共创共影" data-cap-en="Village Batik · Group Portrait"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-village-batik-group.webp" srcset="assets/thumb-review2-village-batik-group-480.webp 480w, assets/thumb-review2-village-batik-group.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="村落蜡染合影 · 与村民共创共影" width="680" height="453" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;村落蜡染合影 · 与村民共创共影&lt;/b&gt;"><b>Village Batik · Group Portrait</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-bamboo-dance.webp" data-cap-zh="竹筒舞 · 跟着本地学生学" data-cap-en="Bamboo Dance · Learning Locally"><img loading="lazy" decoding="async" src="assets/thumb-review2-bamboo-dance.webp" alt="竹筒舞 · 跟着本地学生学" width="680" height="385" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-bamboo-dance.webp" data-cap-zh="竹筒舞 · 跟着本地学生学" data-cap-en="Bamboo Dance · Learning Locally"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-bamboo-dance.webp" srcset="assets/thumb-review2-bamboo-dance-480.webp 480w, assets/thumb-review2-bamboo-dance.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="竹筒舞 · 跟着本地学生学" width="680" height="385" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;竹筒舞 · 跟着本地学生学&lt;/b&gt;"><b>Bamboo Dance · Learning Locally</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review3-market-petai.webp" data-cap-zh="菜市场研学 · 导师讲解臭豆" data-cap-en="Market Study · The Petai Bean"><img loading="lazy" decoding="async" src="assets/thumb-review3-market-petai.webp" alt="菜市场研学 · 导师讲解臭豆" width="680" height="390" style="object-position:40% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review3-market-petai.webp" data-cap-zh="菜市场研学 · 导师讲解臭豆" data-cap-en="Market Study · The Petai Bean"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review3-market-petai.webp" srcset="assets/thumb-review3-market-petai-480.webp 480w, assets/thumb-review3-market-petai.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="菜市场研学 · 导师讲解臭豆" width="680" height="390" style="object-position:40% 50%"></button>
           <figcaption data-zh="&lt;b&gt;菜市场研学 · 导师讲解臭豆&lt;/b&gt;"><b>Market Study · The Petai Bean</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review3-market-tasting.webp" data-cap-zh="英文询价 · 完成研学任务" data-cap-en="Asking Prices in English · Completing the Study Task"><img loading="lazy" decoding="async" src="assets/thumb-review3-market-tasting.webp" alt="英文询价 · 完成研学任务" width="680" height="390" style="object-position:55% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review3-market-tasting.webp" data-cap-zh="英文询价 · 完成研学任务" data-cap-en="Asking Prices in English · Completing the Study Task"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review3-market-tasting.webp" srcset="assets/thumb-review3-market-tasting-480.webp 480w, assets/thumb-review3-market-tasting.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="英文询价 · 完成研学任务" width="680" height="390" style="object-position:55% 50%"></button>
           <figcaption data-zh="&lt;b&gt;英文询价 · 完成研学任务&lt;/b&gt;"><b>Asking Prices in English · Completing the Study Task</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-pewter-workshop.webp" data-cap-zh="锡器工坊 · 亲手敲制" data-cap-en="Pewter Workshop · By Hand"><img loading="lazy" decoding="async" src="assets/thumb-review2-pewter-workshop.webp" alt="锡器工坊 · 亲手敲制" width="680" height="417" style="object-position:44% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-pewter-workshop.webp" data-cap-zh="锡器工坊 · 亲手敲制" data-cap-en="Pewter Workshop · By Hand"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-pewter-workshop.webp" srcset="assets/thumb-review2-pewter-workshop-480.webp 480w, assets/thumb-review2-pewter-workshop.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="锡器工坊 · 亲手敲制" width="680" height="417" style="object-position:44% 50%"></button>
           <figcaption data-zh="&lt;b&gt;锡器工坊 · 亲手敲制&lt;/b&gt;"><b>Pewter Workshop · By Hand</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-craft-teacher.webp" data-cap-zh="传统手作课 · 跟着本地老师学" data-cap-en="Traditional Craft Class"><img loading="lazy" decoding="async" src="assets/thumb-review2-craft-teacher.webp" alt="传统手作课 · 跟着本地老师学" width="680" height="351" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-craft-teacher.webp" data-cap-zh="传统手作课 · 跟着本地老师学" data-cap-en="Traditional Craft Class"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-craft-teacher.webp" srcset="assets/thumb-review2-craft-teacher-480.webp 480w, assets/thumb-review2-craft-teacher.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="传统手作课 · 跟着本地老师学" width="680" height="351" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;传统手作课 · 跟着本地老师学&lt;/b&gt;"><b>Traditional Craft Class</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review2-rangoli-kids.webp" data-cap-zh="Rangoli 彩米画 · 与本地孩子一起画" data-cap-en="Rangoli Art with Local Children"><img loading="lazy" decoding="async" src="assets/thumb-review2-rangoli-kids.webp" alt="Rangoli 彩米画 · 与本地孩子一起画" width="680" height="382" style="object-position:46% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review2-rangoli-kids.webp" data-cap-zh="Rangoli 彩米画 · 与本地孩子一起画" data-cap-en="Rangoli Art with Local Children"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review2-rangoli-kids.webp" srcset="assets/thumb-review2-rangoli-kids-480.webp 480w, assets/thumb-review2-rangoli-kids.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="Rangoli 彩米画 · 与本地孩子一起画" width="680" height="382" style="object-position:46% 50%"></button>
           <figcaption data-zh="&lt;b&gt;Rangoli 彩米画 · 与本地孩子一起画&lt;/b&gt;"><b>Rangoli Art with Local Children</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review3-durian-hands.webp" data-cap-zh="榴莲园课堂 · 举手抢答" data-cap-en="Durian Orchard Class · Hands Up"><img loading="lazy" decoding="async" src="assets/thumb-review3-durian-hands.webp" alt="榴莲园课堂 · 举手抢答" width="680" height="390" style="object-position:78% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review3-durian-hands.webp" data-cap-zh="榴莲园课堂 · 举手抢答" data-cap-en="Durian Orchard Class · Hands Up"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review3-durian-hands.webp" srcset="assets/thumb-review3-durian-hands-480.webp 480w, assets/thumb-review3-durian-hands.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="榴莲园课堂 · 举手抢答" width="680" height="390" style="object-position:78% 50%"></button>
           <figcaption data-zh="&lt;b&gt;榴莲园课堂 · 举手抢答&lt;/b&gt;"><b>Durian Orchard Class · Hands Up</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review3-eco-workshop.webp" data-cap-zh="环保工坊 · 塑料再生体验" data-cap-en="Eco Workshop · Plastic Upcycling"><img loading="lazy" decoding="async" src="assets/thumb-review3-eco-workshop.webp" alt="环保工坊 · 塑料再生体验" width="680" height="600" style="object-position:50% 38%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review3-eco-workshop.webp" data-cap-zh="环保工坊 · 塑料再生体验" data-cap-en="Eco Workshop · Plastic Upcycling"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review3-eco-workshop.webp" srcset="assets/thumb-review3-eco-workshop-480.webp 480w, assets/thumb-review3-eco-workshop.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="环保工坊 · 塑料再生体验" width="680" height="600" style="object-position:50% 38%"></button>
           <figcaption data-zh="&lt;b&gt;环保工坊 · 塑料再生体验&lt;/b&gt;"><b>Eco Workshop · Plastic Upcycling</b></figcaption>
         </figure>
         <figure class="review-card">
-          <button type="button" class="case-btn review-btn" data-full="assets/review3-speedboat.webp" data-cap-zh="出海快艇 · 救生衣整队出发" data-cap-en="Speedboat Day · Life Vests On"><img loading="lazy" decoding="async" src="assets/thumb-review3-speedboat.webp" alt="出海快艇 · 救生衣整队出发" width="680" height="511" style="object-position:50% 50%"></button>
+          <button type="button" class="case-btn review-btn" data-full="assets/review3-speedboat.webp" data-cap-zh="出海快艇 · 救生衣整队出发" data-cap-en="Speedboat Day · Life Vests On"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/thumb-review3-speedboat.webp" srcset="assets/thumb-review3-speedboat-480.webp 480w, assets/thumb-review3-speedboat.webp 680w" sizes="(max-width:560px) 80vw, 340px" alt="出海快艇 · 救生衣整队出发" width="680" height="511" style="object-position:50% 50%"></button>
           <figcaption data-zh="&lt;b&gt;出海快艇 · 救生衣整队出发&lt;/b&gt;"><b>Speedboat Day · Life Vests On</b></figcaption>
         </figure>
       </div>
@@ -1593,7 +1598,10 @@ body{background:var(--cream);color:var(--ink)}
          秀米链接槽位：每张海报的 data-xiumi="" 即该标品的链接槽位；拿到链接后
          把 data-xiumi 与 href 一起填入并把 button 换成 a（target=_blank），
          该海报即自动改为直进推文，标题下文案改「查看详情推文 ↗」。
-         待挂：C1 丝路少年行 / E2 The One Academy。
+         已挂：C1 丝路少年行（2027-01-02 斯嘉给的秀米链接 v.xiumius.cn/…/2fm0UR，
+               海报换带二维码定版 912×2048，二维码在 LOGO 右边与 TOA 统一；
+               秀米页内自标「临时链接，仅供预览」，正式发布后须换永久链接）。
+         已挂：E2 The One Academy（秀米链接 v.xiumius.cn/…/3y8cne，二维码在 LOGO 右边）。
          已挂：E1 南洋艺脉槟城（2026-12-31 斯嘉给的秀米链接 v.xiumius.cn/…/4eL4pp，
                海报同步 20261231 定版封面 912×2048；秀米页内自标「临时链接，
                仅供预览」，正式发布后须换永久链接）。
@@ -1624,84 +1632,84 @@ body{background:var(--cream);color:var(--ink)}
     <div class="poster-grid">
  <article class="poster-card" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/1U98YW" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/1U98YW" data-full="assets/poster-vol01-johor-american.webp" data-cap-zh="马来西亚微留学系列 VOL.01 · 新山美制学校" data-cap-en="Micro-Study VOL.01 · Johor American School" aria-label="马来西亚微留学系列 VOL.01 · 新山美制学校 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol01-johor-american.webp" srcset="assets/thumb-poster-vol01-johor-american-400.webp 400w, assets/thumb-poster-vol01-johor-american.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.01 · 新山美制学校海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol01-johor-american.webp" srcset="assets/thumb-poster-vol01-johor-american-400.webp 400w, assets/thumb-poster-vol01-johor-american.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.01 · 新山美制学校海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">B1</span><span data-zh="微留学 VOL.01&lt;br class=&quot;cap-br&quot;&gt;新山美制学校">Micro-Study VOL.01<br class="cap-br">Johor American School</span></b>
  <span class="poster-meta" data-zh="14天13晚 · 9–16岁独立 · 新山">14D/13N · Ages 9–16 · Johor</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/3C9TYh" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/3C9TYh" data-full="assets/poster-vol02-kl-british.webp" data-cap-zh="马来西亚微留学系列 VOL.02 · 吉隆坡英制学校科创课堂" data-cap-en="Micro-Study VOL.02 · KL British School Innovation" aria-label="马来西亚微留学系列 VOL.02 · 吉隆坡英制学校科创课堂 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol02-kl-british.webp" srcset="assets/thumb-poster-vol02-kl-british-400.webp 400w, assets/thumb-poster-vol02-kl-british.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.02 · 吉隆坡英制学校科创课堂海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol02-kl-british.webp" srcset="assets/thumb-poster-vol02-kl-british-400.webp 400w, assets/thumb-poster-vol02-kl-british.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.02 · 吉隆坡英制学校科创课堂海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">B2</span><span data-zh="微留学 VOL.02&lt;br class=&quot;cap-br&quot;&gt;吉隆坡英制科创">Micro-Study VOL.02<br class="cap-br">KL British Innovation</span></b>
  <span class="poster-meta" data-zh="14天13晚 · 吉隆坡&lt;br&gt;10–14岁独立 · 7–14岁亲子">14D/13N · Kuala Lumpur<br>Ages 10–14 · Family 7–14</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/115Q8E" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/115Q8E" data-full="assets/poster-vol03-kl-language.webp" data-cap-zh="马来西亚微留学系列 VOL.03 · 吉隆坡语言中心" data-cap-en="Micro-Study VOL.03 · KL Language Centre" aria-label="马来西亚微留学系列 VOL.03 · 吉隆坡语言中心 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol03-kl-language.webp" srcset="assets/thumb-poster-vol03-kl-language-400.webp 400w, assets/thumb-poster-vol03-kl-language.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.03 · 吉隆坡语言中心海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol03-kl-language.webp" srcset="assets/thumb-poster-vol03-kl-language-400.webp 400w, assets/thumb-poster-vol03-kl-language.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.03 · 吉隆坡语言中心海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">A1</span><span data-zh="微留学 VOL.03&lt;br class=&quot;cap-br&quot;&gt;吉隆坡语言中心">Micro-Study VOL.03<br class="cap-br">KL Language Centre</span></b>
  <span class="poster-meta" data-zh="14天13晚 · 12–17岁独立 · 吉隆坡">14D/13N · Ages 12–17 · Kuala Lumpur</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/1nMfLf" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/1nMfLf" data-full="assets/poster-vol04-educity-english.webp" data-cap-zh="马来西亚微留学系列 VOL.04 · 大学城英文集训" data-cap-en="Micro-Study VOL.04 · EduCity English" aria-label="马来西亚微留学系列 VOL.04 · 大学城英文集训 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol04-educity-english.webp" srcset="assets/thumb-poster-vol04-educity-english-400.webp 400w, assets/thumb-poster-vol04-educity-english.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.04 · 大学城英文集训海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-vol04-educity-english.webp" srcset="assets/thumb-poster-vol04-educity-english-400.webp 400w, assets/thumb-poster-vol04-educity-english.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学系列 VOL.04 · 大学城英文集训海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">A2</span><span data-zh="微留学 VOL.04&lt;br class=&quot;cap-br&quot;&gt;大学城英文集训">Micro-Study VOL.04<br class="cap-br">EduCity English</span></b>
  <span class="poster-meta" data-zh="13天12晚 · 10–16岁 · 新山">13D/12N · Ages 10–16 · Johor</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/2Hqd3Q" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/2Hqd3Q" data-full="assets/poster-exp-johor-american.webp" data-cap-zh="马来西亚微留学体验版 · 新山美制寄宿学校" data-cap-en="Micro-Study Experience · Johor American School" aria-label="马来西亚微留学体验版 · 新山美制寄宿学校 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-exp-johor-american.webp" srcset="assets/thumb-poster-exp-johor-american-400.webp 400w, assets/thumb-poster-exp-johor-american.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学体验版 · 新山美制寄宿学校海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-exp-johor-american.webp" srcset="assets/thumb-poster-exp-johor-american-400.webp 400w, assets/thumb-poster-exp-johor-american.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学体验版 · 新山美制寄宿学校海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">B3</span><span data-zh="微留学体验版&lt;br class=&quot;cap-br&quot;&gt;新山美制寄宿学校">Micro-Study Experience<br class="cap-br">Johor American School</span></b>
  <span class="poster-meta" data-zh="8天7晚 · 10–16岁 · 新山">8D/7N · Ages 10–16 · Johor</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/2zFmlG" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/2zFmlG" data-full="assets/poster-exp-kl-english-plus.webp" data-cap-zh="马来西亚微留学体验版 · 吉隆坡英文+" data-cap-en="Micro-Study Experience · KL English Plus" aria-label="马来西亚微留学体验版 · 吉隆坡英文+ · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-exp-kl-english-plus.webp" srcset="assets/thumb-poster-exp-kl-english-plus-400.webp 400w, assets/thumb-poster-exp-kl-english-plus.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学体验版 · 吉隆坡英文+海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-exp-kl-english-plus.webp" srcset="assets/thumb-poster-exp-kl-english-plus-400.webp 400w, assets/thumb-poster-exp-kl-english-plus.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚微留学体验版 · 吉隆坡英文+海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">A3</span><span data-zh="微留学体验版&lt;br class=&quot;cap-br&quot;&gt;吉隆坡英文+">Micro-Study Experience<br class="cap-br">KL English Plus</span></b>
  <span class="poster-meta" data-zh="7天6晚 · 10–15岁独立 · 吉隆坡">7D/6N · Ages 10–15 · Kuala Lumpur</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="human">
- <button type="button" class="poster-btn" data-xiumi="" data-full="assets/poster-silkroad.webp" data-cap-zh="马来西亚丝路少年行" data-cap-en="Silk Road Youth Journey" aria-label="马来西亚丝路少年行">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-silkroad.webp" srcset="assets/thumb-poster-silkroad-400.webp 400w, assets/thumb-poster-silkroad.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚丝路少年行海报">
- </button>
+ <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/2fm0UR" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/2fm0UR" data-full="assets/poster-silkroad.webp" data-cap-zh="马来西亚丝路少年行" data-cap-en="Silk Road Youth Journey" aria-label="马来西亚丝路少年行 · 点图看详情推文">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-silkroad.webp" srcset="assets/thumb-poster-silkroad-400.webp 400w, assets/thumb-poster-silkroad.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="马来西亚丝路少年行海报">
+ </a>
  <p class="poster-cap"><b><span class="pcode">C1</span><span data-zh="马来西亚丝路少年行">Silk Road Youth Journey</span></b>
- <span class="poster-meta" data-zh="6天5晚 · 吉隆坡 · 马六甲 · 雪兰莪">6D/5N · Kuala Lumpur · Melaka · Selangor</span><span class="poster-more" data-zh="查看详情 ›">View details ›</span></p>
+ <span class="poster-meta" data-zh="6天5晚 · 吉隆坡 · 马六甲 · 雪兰莪">6D/5N · Kuala Lumpur · Melaka · Selangor</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
+ </article>
+ <article class="poster-card" data-region="west" data-series="human">
+ <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/3y8cne" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/3y8cne" data-full="assets/poster-toa.webp" data-cap-zh="The One Academy 学术沉浸计划" data-cap-en="The One Academy Academic Immersion" aria-label="The One Academy 学术沉浸计划 · 点图看详情推文">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-toa.webp" srcset="assets/thumb-poster-toa-400.webp 400w, assets/thumb-poster-toa.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="The One Academy 学术沉浸计划海报">
+ </a>
+ <p class="poster-cap"><b><span class="pcode">E2</span><span data-zh="The One Academy&lt;br class=&quot;cap-br&quot;&gt;学术沉浸计划">The One Academy<br class="cap-br">Academic Immersion</span></b>
+ <span class="poster-meta" data-zh="6天 · 艺术与设计学生 · 吉隆坡">6 days · Art &amp; design students · Kuala Lumpur</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="west" data-series="human">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/4eL4pp" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/4eL4pp" data-full="assets/poster-penang.webp" data-cap-zh="南洋艺脉 · 槟城研学" data-cap-en="Penang: Nanyang Arts Heritage" aria-label="南洋艺脉 · 槟城研学 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-penang.webp" srcset="assets/thumb-poster-penang-400.webp 400w, assets/thumb-poster-penang.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="南洋艺脉 · 槟城研学海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-penang.webp" srcset="assets/thumb-poster-penang-400.webp 400w, assets/thumb-poster-penang.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="南洋艺脉 · 槟城研学海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">E1</span><span data-zh="南洋艺脉 · 槟城研学">Penang: Nanyang Arts Heritage</span></b>
  <span class="poster-meta" data-zh="6天5晚 · 亲子 · 槟城">6D/5N · Parent-child · Penang</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
- <article class="poster-card" data-region="west" data-series="human">
- <button type="button" class="poster-btn" data-xiumi="" data-full="assets/poster-toa.webp" data-cap-zh="The One Academy 学术沉浸计划" data-cap-en="The One Academy Academic Immersion" aria-label="The One Academy 学术沉浸计划">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-toa.webp" srcset="assets/thumb-poster-toa-400.webp 400w, assets/thumb-poster-toa.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="The One Academy 学术沉浸计划海报">
- </button>
- <p class="poster-cap"><b><span class="pcode">E2</span><span data-zh="The One Academy&lt;br class=&quot;cap-br&quot;&gt;学术沉浸计划">The One Academy<br class="cap-br">Academic Immersion</span></b>
- <span class="poster-meta" data-zh="6天 · 艺术与设计学生 · 吉隆坡">6 days · Art &amp; design students · Kuala Lumpur</span><span class="poster-more" data-zh="查看详情 ›">View details ›</span></p>
- </article>
  <article class="poster-card" data-region="east" data-series="nature">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/3U0WfP" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/3U0WfP" data-full="assets/poster-sabah.webp" data-cap-zh="沙巴生态科普探索营" data-cap-en="Sabah Eco-Science Exploration Camp" aria-label="沙巴生态科普探索营 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-sabah.webp" srcset="assets/thumb-poster-sabah-400.webp 400w, assets/thumb-poster-sabah.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="沙巴生态科普探索营海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-sabah.webp" srcset="assets/thumb-poster-sabah-400.webp 400w, assets/thumb-poster-sabah.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="沙巴生态科普探索营海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">D1</span><span data-zh="沙巴生态科普探索营">Sabah Eco‑Science Camp</span></b>
  <span class="poster-meta" data-zh="6天5晚 · 13岁以上独立 · 沙巴·亚庇">6D/5N · Ages 13+ · Sabah · Kota Kinabalu</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card" data-region="east" data-series="nature">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/4n5X98" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/4n5X98" data-full="assets/poster-borneo.webp" data-cap-zh="婆罗洲生态博物营" data-cap-en="Borneo Eco-Exploration Camp" aria-label="婆罗洲生态博物营 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-borneo.webp" srcset="assets/thumb-poster-borneo-400.webp 400w, assets/thumb-poster-borneo.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="婆罗洲生态博物营海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-borneo.webp" srcset="assets/thumb-poster-borneo-400.webp 400w, assets/thumb-poster-borneo.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="婆罗洲生态博物营海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">D2</span><span data-zh="婆罗洲生态博物营">Borneo Eco‑Exploration Camp</span></b>
  <span class="poster-meta" data-zh="6天5晚 · 亲子 · 沙巴·亚庇">6D/5N · Parent-child · Sabah · Kota Kinabalu</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card poster-card-short" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/43h9jT" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/43h9jT" data-full="assets/poster-penang-dual.webp" data-cap-zh="槟城亲子双育微留学 · 在槟城与孩子共同生长" data-cap-en="Penang Parent-Child Dual Classroom" aria-label="槟城亲子双育微留学 · 在槟城与孩子共同生长 · 点图看详情推文">
- <img loading="lazy" decoding="async" width="560" height="1258" src="assets/thumb-poster-penang-dual.webp" srcset="assets/thumb-poster-penang-dual-400.webp 400w, assets/thumb-poster-penang-dual.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="槟城亲子双育微留学海报">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-penang-dual.webp" srcset="assets/thumb-poster-penang-dual-400.webp 400w, assets/thumb-poster-penang-dual.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="槟城亲子双育微留学海报">
  </a>
  <p class="poster-cap"><b><span class="pcode">B4</span><span data-zh="槟城亲子双育微留学">Penang Parent-Child Dual Classroom</span></b>
  <span class="poster-meta" data-zh="14天13晚 · 亲子 · 槟城">14D/13N · Parent-child · Penang</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
@@ -1854,21 +1862,21 @@ body{background:var(--cream);color:var(--ink)}
                 </div>
               </div>
               <div class="qr-row">
-                <button type="button" class="qr-card qr-btn" data-full="assets/qr-wechat.jpg" data-cap-zh="微信二维码 · 斯嘉 Scarlett" data-cap-en="WeChat QR code · Scarlett" aria-label="微信二维码"><img loading="lazy" decoding="async" src="assets/qr-wechat.jpg" alt="WeChat QR code — Scarlett" width="578" height="572"><span class="qr-cap"><span data-zh="WeChat · gusijia">WeChat · gusijia</span></span></button>
-                <button type="button" class="qr-card qr-btn" data-full="assets/qr-whatsapp.jpg" data-cap-zh="WhatsApp 二维码 · 斯嘉 Scarlett" data-cap-en="WhatsApp QR code · Scarlett" aria-label="WhatsApp 二维码"><img loading="lazy" decoding="async" src="assets/qr-whatsapp.jpg" alt="WhatsApp QR code — Scarlett" width="431" height="433"><span class="qr-cap">WhatsApp</span></button>
+                <button type="button" class="qr-card qr-btn" data-full="assets/qr-wechat.jpg" data-cap-zh="微信二维码 · 斯嘉 Scarlett" data-cap-en="WeChat QR code · Scarlett" aria-label="微信二维码"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/qr-wechat.jpg" alt="WeChat QR code — Scarlett" width="578" height="572"><span class="qr-cap"><span data-zh="WeChat · gusijia">WeChat · gusijia</span></span></button>
+                <button type="button" class="qr-card qr-btn" data-full="assets/qr-whatsapp.jpg" data-cap-zh="WhatsApp 二维码 · 斯嘉 Scarlett" data-cap-en="WhatsApp QR code · Scarlett" aria-label="WhatsApp 二维码"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/qr-whatsapp.jpg" alt="WhatsApp QR code — Scarlett" width="431" height="433"><span class="qr-cap">WhatsApp</span></button>
               </div>
             </div>
           </div>
           <div class="cc-download"><span id="cardDownloadHint" data-zh="↓ 点击卡片，下载保存">↓ Tap the card to download &amp; save</span></div>
         </div>
         <p class="card-guide semantic-zh" data-zh="保存后方便随时联系我们，&lt;wbr&gt;也可转发给同事。">Save it to reach us anytime, or forward it to a colleague.</p>
-        <p class="team-line semantic-zh" data-zh="&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;核心团队：&lt;/b&gt;&lt;span&gt;&lt;span class=&quot;keep&quot;&gt;研学指导师、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;AI 博士后、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;国际教育顾问、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;艺术疗愈、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;儿童心理顾问。&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;执行团队：&lt;/b&gt;&lt;span&gt;&lt;span class=&quot;keep&quot;&gt;拥有双语执照领队&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;与资深生态导师，&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;可满足更高研学需求&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;（按团型配置），&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;平均带队 5 年以上。&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;"><span class="tl"><b>Core team:</b><span>study‑tour instructors, an AI postdoctoral researcher, international‑education advisors, art‑therapy and child‑psychology consultants.</span></span><span class="tl"><b>Delivery team:</b><span>bilingual licensed leaders and senior eco‑guides available to meet higher programme needs (assigned by group type), averaging 5+ years’ experience.</span></span></p>
       </div>
       <div class="barriers">
         <div class="barrier"><span class="n">01</span><div><b data-zh="教育资源直签网络">Direct‑signed education network</b><p class="semantic-zh" data-zh="直签，&lt;wbr&gt;不是参观通道：从研学到升学，&lt;wbr&gt;为合作方&lt;wbr&gt;全面赋能。">Direct contracts, not visiting channels: from study tours to study pathways.</p></div></div>
         <div class="barrier"><span class="n">02</span><div><b data-zh="官方背书与证书">Official recognition &amp; certificates</b><p class="semantic-zh" data-zh="可为团队&lt;wbr&gt;对接&lt;wbr&gt;官方课程证书&lt;wbr&gt;与国际 NGO &lt;wbr&gt;环保志愿者证书&lt;wbr&gt;（以项目确认为准）。">Official course and NGO eco‑volunteer certificates, subject to confirmation.</p></div></div>
         <div class="barrier"><span class="n">03</span><div><b data-zh="产业资源深度渗透">Deep industry access</b><p class="semantic-zh" data-zh="标杆企业&lt;wbr&gt;高管交流与讲座，&lt;wbr&gt;覆盖数字经济、&lt;wbr&gt;科创园区&lt;wbr&gt;与企业联盟。">Executive exchanges and talks at benchmark enterprises: digital economy, tech parks and industry alliances.</p></div></div>
         <div class="barrier"><span class="n">04</span><div><b data-zh="自有课程研发团队">Our own curriculum team</b><p class="semantic-zh" data-zh="全职研发，&lt;wbr&gt;课程与行程&lt;wbr&gt;同步设计：不仅看见，&lt;wbr&gt;而且懂得。">Full‑time developers designing curriculum and journey together: not just seeing, but understanding.</p></div></div>
+        <p class="team-line semantic-zh" data-zh="&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;核心团队：&lt;/b&gt;&lt;span&gt;&lt;span class=&quot;keep&quot;&gt;研学指导师、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;AI 博士后、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;国际教育顾问、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;艺术疗愈、&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;儿童心理顾问。&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;tl&quot;&gt;&lt;b&gt;执行团队：&lt;/b&gt;&lt;span&gt;&lt;span class=&quot;keep&quot;&gt;拥有双语执照领队&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;与资深生态导师，&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;可满足更高研学需求&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;（按团型配置），&lt;/span&gt;&lt;span class=&quot;keep&quot;&gt;平均带队 5 年以上。&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;"><span class="tl"><b>Core team:</b><span>study‑tour instructors, an AI postdoctoral researcher, international‑education advisors, art‑therapy and child‑psychology consultants.</span></span><span class="tl"><b>Delivery team:</b><span>bilingual licensed leaders and senior eco‑guides available to meet higher programme needs (assigned by group type), averaging 5+ years’ experience.</span></span></p>
       </div>
     </div>
   </div>
@@ -1896,7 +1904,7 @@ body{background:var(--cream);color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <div><div class="foot-brand"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-white.webp"><img decoding="async" loading="lazy" class="foot-logo" src="assets/logo-animated-white.gif" alt="WorldQuest" width="559" height="357"></picture><span class="brand-text"><span class="bt1" data-zh="马来西亚">Malaysia</span><span class="bt2" data-zh="专业研学平台">Specialist Study‑Tour Platform</span></span></div>
+    <div><div class="foot-brand"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-white.webp"><img decoding="async" loading="lazy" class="foot-logo" src="assets/logo-animated-white-transparent.webp" alt="WorldQuest" width="559" height="357"></picture><span class="brand-text"><span class="bt1" data-zh="马来西亚">Malaysia</span><span class="bt2" data-zh="专业研学平台">Specialist Study‑Tour Platform</span></span></div>
 </div>
     <p class="semantic-zh" data-zh="标品与模块，&lt;wbr&gt;持续更新">Products and modules, continuously updated</p>
   </div>
@@ -1959,8 +1967,8 @@ body{background:var(--cream);color:var(--ink)}
     <div class="coop-direct">
       <p class="coop-person" style="margin:0 0 12px;font-size:15px;color:var(--ink)" data-zh="直接联系&lt;b&gt;斯嘉 Scarlett&lt;/b&gt;，研学事业部负责人">Contact <b>Scarlett （斯嘉）</b> directly, Head of Educational Travel</p>
       <div class="coop-qr-row">
-        <button type="button" class="coop-qr qr-btn" data-full="assets/qr-wechat.jpg" data-cap-zh="微信二维码 · 斯嘉 Scarlett" data-cap-en="WeChat QR code · Scarlett" aria-label="微信二维码"><img loading="lazy" decoding="async" src="assets/qr-wechat.jpg" alt="WeChat QR code — Scarlett" width="578" height="572"><span class="qr-cap"><span data-zh="WeChat · gusijia">WeChat · gusijia</span></span></button>
-        <button type="button" class="coop-qr qr-btn" data-full="assets/qr-whatsapp.jpg" data-cap-zh="WhatsApp 二维码 · 斯嘉 Scarlett" data-cap-en="WhatsApp QR code · Scarlett" aria-label="WhatsApp 二维码"><img loading="lazy" decoding="async" src="assets/qr-whatsapp.jpg" alt="WhatsApp QR code — Scarlett" width="431" height="433"><span class="qr-cap">WhatsApp</span></button>
+        <button type="button" class="coop-qr qr-btn" data-full="assets/qr-wechat.jpg" data-cap-zh="微信二维码 · 斯嘉 Scarlett" data-cap-en="WeChat QR code · Scarlett" aria-label="微信二维码"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/qr-wechat.jpg" alt="WeChat QR code — Scarlett" width="578" height="572"><span class="qr-cap"><span data-zh="WeChat · gusijia">WeChat · gusijia</span></span></button>
+        <button type="button" class="coop-qr qr-btn" data-full="assets/qr-whatsapp.jpg" data-cap-zh="WhatsApp 二维码 · 斯嘉 Scarlett" data-cap-en="WhatsApp QR code · Scarlett" aria-label="WhatsApp 二维码"><img loading="lazy" fetchpriority="low" decoding="async" src="assets/qr-whatsapp.jpg" alt="WhatsApp QR code — Scarlett" width="431" height="433"><span class="qr-cap">WhatsApp</span></button>
       </div>
       <div class="contact-lines">
         <div class="cline"><span class="cline-label" data-zh="微信">WeChat</span><b>gusijia</b><button type="button" class="copy-btn" data-copy="gusijia" data-zh="复制">Copy</button></div>
@@ -1971,7 +1979,7 @@ body{background:var(--cream);color:var(--ink)}
     </div>
     <div class="coop-register">
       <h4 data-zh="登记合作意向">Register your partnership intent</h4>
-      <p data-zh="方便留档的合作方，可在此登记；登记后通过邮件发送，或复制后微信发送。">For partners who prefer a written record — register here, then send by email or copy it to WeChat.</p>
+      <p data-zh="方便留档的合作方，可在此登记；点「发邮件登记」将打开邮件发往 sjia@worldquest.top，内容已自动填好，点发送即可；也可复制后微信发送。">For partners who prefer a written record — register here. “Register by email” opens a pre-filled email to sjia@worldquest.top; just press send. Or copy it to WeChat.</p>
       <form id="coopForm" novalidate>
         <label class="coop-field"><span><span data-zh="公司 / 机构">Company / organisation</span> <em data-zh="（必填）">(required)</em></span><input type="text" id="coopCompany" autocomplete="organization" data-ph-zh="如：XX 教育科技有限公司 / XX 学校" data-ph-en="e.g. XX Education Co. / XX School" placeholder="如：XX 教育科技有限公司 / XX 学校"></label>
         <label class="coop-field"><span><span data-zh="联系人">Contact person</span> <em data-zh="（必填）">(required)</em></span><input type="text" id="coopName" autocomplete="name" data-ph-zh="姓名，可附职务" data-ph-en="Name, title optional" placeholder="姓名，可附职务"></label>
@@ -1981,7 +1989,7 @@ body{background:var(--cream);color:var(--ink)}
           <a class="btn btn-mail" id="mailBtn" href="mailto:sjia@worldquest.top" data-zh="发邮件登记">Register by email</a>
           <button class="btn" id="copyBtn" type="button" data-zh="复制登记信息">Copy registration</button>
         </div>
-        <span class="copy-msg" id="copyMsg" role="status"></span>
+        <div class="coop-status" id="copyMsg" role="status" aria-live="polite" hidden></div>
       </form>
     </div>
   </div>
@@ -1991,7 +1999,7 @@ body{background:var(--cream);color:var(--ink)}
   <button type="button" class="lb-close" id="lbClose" aria-label="关闭">✕</button>
   <button type="button" class="lb-nav" id="lbPrev" aria-label="上一张" hidden>‹</button>
   <button type="button" class="lb-nav" id="lbNext" aria-label="下一张" hidden>›</button>
-  <img decoding="async" id="lbImg" alt="">
+  <img decoding="async" fetchpriority="high" id="lbImg" alt="">
   <figcaption id="lbCap"></figcaption>
   <p class="lb-count" id="lbCount"></p>
   <p class="lb-hint" id="lbHint"></p>
@@ -2081,6 +2089,7 @@ function applyLang(){
   var rp=document.getElementById('reviewPrev'),rn=document.getElementById('reviewNext');
   if(rp)rp.setAttribute('aria-label',LANG==='zh'?'上一张':'Previous photo');
   if(rn)rn.setAttribute('aria-label',LANG==='zh'?'下一张':'Next photo');
+  var cm=document.getElementById('copyMsg');if(cm)cm.hidden=true;
   updateBrief();renderSearch();if(typeof themeState!=='undefined'&&themeState)renderTheme(true);if(sheetMod)renderSheet();updateContactTopic();updateCount();updateFilterStatus();updateReorderUI();
   try{localStorage.setItem('wq-lang',LANG);}catch(e){}
 }
@@ -2091,7 +2100,7 @@ try{var saved=localStorage.getItem('wq-lang');if(saved==='en'||saved==='zh')LANG
 
 /* toast + smooth scroll helpers */
 var toastTimer=null;
-function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},2400);}
+function toast(msg,ms){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},ms||2400);}
 var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 闪回首页彻底修：滚动恢复由我们接管（manual），弹窗统一进历史栈，
    系统返回只关最上层弹窗并回到打开处；滚动位置存进 history.state，
@@ -2322,7 +2331,7 @@ var posterCards=Array.prototype.slice.call(posterGrid.querySelectorAll('.poster-
 posterCards.forEach(function(c){c.dataset.pid=(c.querySelector('.poster-btn').dataset.full||'').replace(/^.*\//,'').replace(/\.[^.]+$/,'');});
 var defaultPosterOrder=posterCards.map(function(c){return c.dataset.pid;});
 var reorderMode=false,dragCard=null,suppressPosterClickUntil=0;
-var POSTER_ORDER_KEY='wq-poster-order-v6'; /* v6: 2026-12-31 槟城亲子双育（B4）模板不成套，移至海报墙最后，重置默认顺序 */
+var POSTER_ORDER_KEY='wq-poster-order-v7'; /* v7: 2027-01-02 南洋艺脉（E1）与 TOA（E2）交换，南洋艺脉放右边，重置默认顺序 */
 function currentPosterOrder(){return Array.prototype.map.call(posterGrid.querySelectorAll('.poster-card'),function(c){return c.dataset.pid;});}
 function isCustomPosterOrder(){return currentPosterOrder().join(',')!==defaultPosterOrder.join(',');}
 function applyPosterOrder(order){
@@ -2765,7 +2774,7 @@ function renderSheet(){
   document.getElementById('modSheetBody').innerHTML=
     '<div class="sheet-meta"><span class="pcode">'+m.code.replace('WQ-','')+(m.feat?' ★':'')+'</span><span class="sheet-theme">'+semanticText(themeName(m))+'</span><span class="sheet-age">'+semanticText(modAge(m))+'</span></div>'
     +'<h3 class="sheet-name" id="modSheetName">'+semanticText(modName(m))+'</h3>'
-    +(MOD_IMG[m.code]?'<figure class="sheet-figure"><img src="'+MOD_IMG[m.code].src+'" alt="'+(LANG==='zh'?MOD_IMG[m.code].capZh:MOD_IMG[m.code].capEn)+'" width="'+MOD_IMG[m.code].w+'" height="'+MOD_IMG[m.code].h+'" loading="lazy" decoding="async"><figcaption>'+semanticText(LANG==='zh'?MOD_IMG[m.code].capZh:MOD_IMG[m.code].capEn)+'</figcaption></figure>':'')
+    +(MOD_IMG[m.code]?'<figure class="sheet-figure"><img src="'+MOD_IMG[m.code].src+'" alt="'+(LANG==='zh'?MOD_IMG[m.code].capZh:MOD_IMG[m.code].capEn)+'" width="'+MOD_IMG[m.code].w+'" height="'+MOD_IMG[m.code].h+'" fetchpriority="high" decoding="async"><figcaption>'+semanticText(LANG==='zh'?MOD_IMG[m.code].capZh:MOD_IMG[m.code].capEn)+'</figcaption></figure>':'')
     +(MOD_IMG[m.code]?'<div class="sheet-sec"><h4>'+t('介绍','Introduction')+'</h4><p>'+semanticText(LANG==='zh'?MOD_IMG[m.code].introZh:MOD_IMG[m.code].introEn)+'</p></div>':'')
     +'<div class="sheet-sec"><h4>'+t('研学价值','Learning value')+'</h4><p>'+semanticText(LANG==='zh'?m.objZh:m.objEn)+'</p></div>'
     +'<div class="sheet-sec sheet-out"><h4>'+t('学生产出','Student output')+'</h4><p>'+semanticText(LANG==='zh'?m.outZh:m.outEn)+'</p></div>'
@@ -2901,7 +2910,9 @@ function validateCoop(){
   if(!miss.length)return true;
   miss.forEach(function(m){var el=document.getElementById(m.id);if(el)el.classList.add('invalid');});
   var first=document.getElementById(miss[0].id);
-  toast(t('请先填写：','Please add: ')+miss.map(function(m){return t(m.zh,m.en);}).join(t('、',', ')));
+  var missText=miss.map(function(m){return t(m.zh,m.en);}).join(t('、',', '));
+  toast(t('请先填写：','Please add: ')+missText);
+  showCoopStatus(t('还差一点','Almost there'),t('请先填写：','Please add: ')+missText+t('，再发邮件登记。',' before registering by email.'),true);
   if(first){first.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(function(){first.focus({preventScroll:true});},RM?0:380);}
   return false;
 }
@@ -2915,23 +2926,49 @@ function briefText(){
 }
 function updateBrief(){
   var mail=document.getElementById('mailBtn');
-  if(mail)mail.href='mailto:sjia@worldquest.top?subject='+encodeURIComponent(t('WorldQuest 马来西亚研学合作意向登记','WorldQuest Malaysia partnership intent'))+'&body='+encodeURIComponent(briefText());
+  var subject=t('WorldQuest 马来西亚研学合作意向登记','WorldQuest Malaysia partnership intent');
+  if(coopVal('coopCompany'))subject+='｜'+coopVal('coopCompany');
+  if(mail)mail.href='mailto:sjia@worldquest.top?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(briefText());
+}
+/* persistent feedback inside the sheet: a toast alone is gone by the time
+   the guest returns from their mail app, so the result stays on the page */
+function showCoopStatus(title,body,warn){
+  var msg=document.getElementById('copyMsg');if(!msg)return;
+  msg.className='coop-status'+(warn?' warn':'');
+  msg.innerHTML='<b>'+title+'</b>'+body;
+  msg.hidden=false;
+  msg.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
 }
 document.querySelectorAll('#coopForm input,#coopForm textarea').forEach(function(el){
-  el.addEventListener('input',function(){el.classList.remove('invalid');updateBrief();});
+  el.addEventListener('input',function(){el.classList.remove('invalid');var m=document.getElementById('copyMsg');if(m)m.hidden=true;updateBrief();});
 });
-document.getElementById('mailBtn').addEventListener('click',function(e){if(!validateCoop())e.preventDefault();});
+document.getElementById('mailBtn').addEventListener('click',function(e){
+  updateBrief();
+  if(!validateCoop()){e.preventDefault();return;}
+  var btn=this;
+  showCoopStatus(t('已打开邮件 ✓','Email opened ✓'),
+    t('收件人 sjia@worldquest.top，登记内容已填好，请在邮件中点「发送」。我们收到后会第一时间联系您。若邮件没有打开，请点「复制登记信息」，微信发给 gusijia。',
+      'Addressed to sjia@worldquest.top with your details filled in — please press “Send” in your mail app. We will contact you as soon as we receive it. If no mail app opened, use “Copy registration” and send it via WeChat to gusijia.'));
+  toast(t('已打开邮件，请点发送；我们收到后第一时间联系您','Email opened — press Send; we will reply as soon as we receive it'),4200);
+  btn.textContent=t('已打开邮件 ✓','Email opened ✓');
+  setTimeout(function(){btn.textContent=t('发邮件登记','Register by email');},4000);
+});
 document.getElementById('coopForm').addEventListener('submit',function(e){e.preventDefault();});
 document.getElementById('copyBtn').addEventListener('click',function(){
   if(!validateCoop())return;
   var btn=this,msg=document.getElementById('copyMsg'),text=briefText();
   function done(){
-    msg.textContent=t('已复制，可微信发给 gusijia','Copied — send via WeChat to gusijia');
+    showCoopStatus(t('已复制登记信息 ✓','Registration copied ✓'),
+      t('请微信发给 gusijia 发送，我们收到后会第一时间联系您。','Please send it via WeChat to gusijia — we will contact you as soon as we receive it.'));
     btn.textContent=t('已复制 ✓','Copied ✓');
-    toast(t('已复制，可微信发给 gusijia','Copied — send via WeChat to gusijia'));
-    setTimeout(function(){btn.textContent=t('复制登记信息','Copy registration');},2200);
+    toast(t('已复制，可微信发给 gusijia','Copied — send via WeChat to gusijia'),3600);
+    setTimeout(function(){btn.textContent=t('复制登记信息','Copy registration');},3200);
   }
-  function fail(){msg.textContent=t('复制未成功，请改用发邮件登记','Copy failed — please register by email instead');}
+  function fail(){
+    showCoopStatus(t('复制未成功','Copy failed'),
+      t('请改用「发邮件登记」，邮件将发往 sjia@worldquest.top。','Please use “Register by email” instead — it goes to sjia@worldquest.top.'),true);
+    toast(t('复制未成功，请改用发邮件登记','Copy failed — please register by email instead'),3600);
+  }
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){
       var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
