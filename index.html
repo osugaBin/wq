@@ -11,7 +11,7 @@
 <title data-zh="WorldQuest马来西亚研学资源网">WorldQuest Malaysia Study Tour Resources</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Archivo:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Archivo:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#103b33;--green2:#174c41;--gold:#c2a15c;--gold2:#e7d3a1;--cream:#f7f2e7;--paper:#fffdf7;--ink:#17231f;--muted:#5b6a63;--line:#ddd3bd;--teal:#1d6b5d;--radius:18px}
 *{box-sizing:border-box}
@@ -88,7 +88,7 @@ html[lang="en"] .hero-stats span{font-size:11.5px;letter-spacing:-.01em}
 .btn:hover{opacity:.92}
 .hero-media{position:relative;min-height:420px;margin-right:calc(min(0px,(1220px - 100vw)/2) - 22px);border-left:2px solid var(--gold)}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:6% 42%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,33,27,.62),transparent 30%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,26,22,.20) 0%,rgba(10,26,22,.07) 10%,transparent 22%)}
 .hero-cap{position:absolute;left:28px;right:28px;bottom:24px;z-index:2;font-size:13px;font-weight:600;letter-spacing:.14em;color:#f7f1de;margin:0;padding-top:12px;border-top:1px solid rgba(231,211,161,.65);max-width:340px}
 @media(min-width:901px){.hero{position:relative}.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-copy{max-width:min(660px,54vw);padding-right:44px}.hero-media{position:absolute;top:0;right:0;bottom:0;width:44%;margin:0;min-height:0}}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-copy{padding:42px 0 34px}.hero-media{min-height:320px;margin:0 -22px;border-left:0;border-top:2px solid var(--gold)}.hero-cap{left:22px;right:22px}}
@@ -935,7 +935,7 @@ html[lang="en"] .nav a{font-size:12px;letter-spacing:.12em;text-indent:0;text-tr
 #searchResults,.sr-card{scroll-margin-top:132px}
 
 /* hero: same scene, softer edges and more breathing room */
-.hero{background:#0f3b32}
+.hero{background:linear-gradient(168deg,#185144 0%,#13453a 46%,#0f3b32 100%)}
 .hero-grid{min-height:600px}
 .hero-copy{padding:72px 56px 64px 0}
 h1{font-size:clamp(44px,4.6vw,62px);line-height:1.16;letter-spacing:.012em;margin-bottom:22px}
@@ -950,9 +950,10 @@ html[lang^="zh"] .hero-stats b{font-size:29px}
 .btn{padding:14px 30px;font-size:14.5px;letter-spacing:.06em;box-shadow:none}
 @media(hover:hover){.btn:hover{opacity:1;background:#cbb06c;transform:translateY(-1px)}.btn.ghost:hover{background:rgba(255,255,255,.06)}}
 .hero-media{border-left:0}
-.hero-media img{filter:saturate(.96) contrast(1.02)}
-.hero-media::after{background:linear-gradient(0deg,rgba(7,33,27,.55),transparent 32%)}
-.hero-cap{left:32px;right:32px;bottom:28px;font-size:12.5px;letter-spacing:.18em;padding-top:14px;border-top-color:rgba(230,211,166,.45)}
+.hero-media img{filter:none}
+.hero-media::after{background:linear-gradient(0deg,rgba(10,26,22,.20) 0%,rgba(10,26,22,.07) 10%,transparent 22%)}
+.hero-cap{left:32px;right:auto;width:max-content;max-width:calc(100% - 64px);bottom:22px;font-family:"Noto Serif SC","Songti SC",serif;font-size:10.5px;font-weight:500;letter-spacing:.26em;color:#f3e9cf;text-shadow:0 1px 12px rgba(7,33,27,.5);padding-top:0;border-top:0}
+html[lang="en"] .hero-cap{font-family:Newsreader,Georgia,serif;font-size:10.5px;letter-spacing:.04em}
 
 /* cards and photo walls: light borders, soft shadow, gentle radius */
 #advantages{padding-bottom:56px}
@@ -1067,7 +1068,7 @@ html[lang^="zh"] .hero-stats b{font-size:23px}
 .btn{padding:13px 24px}
 .hero-stats>div{padding-right:12px}
 .hero-stats>div+div{padding-left:12px}
-.hero-cap{left:20px;right:20px}
+.hero-cap{left:20px;right:auto;bottom:16px;font-size:10px;padding-top:0}
 .adv-grid{gap:10px}
 .adv{padding:20px 15px}
 .adv h3{font-size:15.5px}
@@ -1429,7 +1430,7 @@ body{background:var(--cream);color:var(--ink)}
     </div>
     <div class="hero-media">
       <img decoding="async" loading="eager" fetchpriority="high" width="2048" height="1152" src="assets/hero-east-west-dawn.jpg" alt="Kuala Lumpur skyline with the Petronas Twin Towers at dawn, a golden line of light crossing the sea toward forested islands">
-      <p class="hero-cap" data-zh="沙巴海岛 · 东马生态科普旗舰现场">Sabah islands · eco‑science flagship</p>
+      <p class="hero-cap" data-zh="知寰以行 · 探索无界">Journey to know, explore without bounds</p>
     </div>
   </div>
 </div>
@@ -1626,8 +1627,8 @@ body{background:var(--cream);color:var(--ink)}
                已核对标题为「婆罗洲生态系列01·沙巴生态博物营」；秀米页内同样自标
                「临时链接，仅供预览，将在短期内失效」，正式发布后须换永久链接）。
          新增标品时复制一张 poster-card，data-xiumi 留空预留即可。 -->
-    <!-- 宣传逻辑（2026-12-31 斯嘉定）：微留学深度版打头→体验版，文化疗愈 / 艺术居中，
-         生态科普（沙巴）；槟城亲子双育（B4）海报模板与成套海报不同，放海报墙最后。
+    <!-- 宣传逻辑（2026-12-31 斯嘉定，2027-01-02 调序）：微留学深度版打头→体验版，文化疗愈 / 艺术居中，
+         沙巴 D1/D2 相邻、槟城南洋艺脉（E1）与亲子双育（B4）相邻；B4 海报模板与成套海报不同，仍放海报墙最后。
          海报墙上方不另设主推封面带（2026-12-31 斯嘉明确不要）。 -->
     <div class="poster-grid">
  <article class="poster-card" data-region="west" data-series="intl">
@@ -1686,13 +1687,6 @@ body{background:var(--cream);color:var(--ink)}
  <p class="poster-cap"><b><span class="pcode">E2</span><span data-zh="The One Academy&lt;br class=&quot;cap-br&quot;&gt;学术沉浸计划">The One Academy<br class="cap-br">Academic Immersion</span></b>
  <span class="poster-meta" data-zh="6天 · 艺术与设计学生 · 吉隆坡">6 days · Art &amp; design students · Kuala Lumpur</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
- <article class="poster-card" data-region="west" data-series="human">
- <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/4eL4pp" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/4eL4pp" data-full="assets/poster-penang.webp" data-cap-zh="南洋艺脉 · 槟城研学" data-cap-en="Penang: Nanyang Arts Heritage" aria-label="南洋艺脉 · 槟城研学 · 点图看详情推文">
- <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-penang.webp" srcset="assets/thumb-poster-penang-400.webp 400w, assets/thumb-poster-penang.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="南洋艺脉 · 槟城研学海报">
- </a>
- <p class="poster-cap"><b><span class="pcode">E1</span><span data-zh="南洋艺脉 · 槟城研学">Penang: Nanyang Arts Heritage</span></b>
- <span class="poster-meta" data-zh="6天5晚 · 亲子 · 槟城">6D/5N · Parent-child · Penang</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
- </article>
  <article class="poster-card" data-region="east" data-series="nature">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/3U0WfP" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/3U0WfP" data-full="assets/poster-sabah.webp" data-cap-zh="沙巴生态科普探索营" data-cap-en="Sabah Eco-Science Exploration Camp" aria-label="沙巴生态科普探索营 · 点图看详情推文">
  <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-sabah.webp" srcset="assets/thumb-poster-sabah-400.webp 400w, assets/thumb-poster-sabah.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="沙巴生态科普探索营海报">
@@ -1706,6 +1700,13 @@ body{background:var(--cream);color:var(--ink)}
  </a>
  <p class="poster-cap"><b><span class="pcode">D2</span><span data-zh="婆罗洲生态博物营">Borneo Eco‑Exploration Camp</span></b>
  <span class="poster-meta" data-zh="6天5晚 · 亲子 · 沙巴·亚庇">6D/5N · Parent-child · Sabah · Kota Kinabalu</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
+ </article>
+ <article class="poster-card" data-region="west" data-series="human">
+ <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/4eL4pp" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/4eL4pp" data-full="assets/poster-penang.webp" data-cap-zh="南洋艺脉 · 槟城研学" data-cap-en="Penang: Nanyang Arts Heritage" aria-label="南洋艺脉 · 槟城研学 · 点图看详情推文">
+ <img loading="lazy" fetchpriority="low" decoding="async" width="560" height="1258" src="assets/thumb-poster-penang.webp" srcset="assets/thumb-poster-penang-400.webp 400w, assets/thumb-poster-penang.webp 560w" sizes="(max-width:560px) 44vw, (max-width:900px) 46vw, 280px" alt="南洋艺脉 · 槟城研学海报">
+ </a>
+ <p class="poster-cap"><b><span class="pcode">E1</span><span data-zh="南洋艺脉 · 槟城研学">Penang: Nanyang Arts Heritage</span></b>
+ <span class="poster-meta" data-zh="6天5晚 · 亲子 · 槟城">6D/5N · Parent-child · Penang</span><span class="poster-more" data-zh="查看详情推文 ↗">Read the detail article ↗</span></p>
  </article>
  <article class="poster-card poster-card-short" data-region="west" data-series="intl">
  <a class="poster-btn" href="https://v.xiumius.cn/board/v6/boamb/43h9jT" target="_blank" rel="noopener" data-xiumi="https://v.xiumius.cn/board/v6/boamb/43h9jT" data-full="assets/poster-penang-dual.webp" data-cap-zh="槟城亲子双育微留学 · 在槟城与孩子共同生长" data-cap-en="Penang Parent-Child Dual Classroom" aria-label="槟城亲子双育微留学 · 在槟城与孩子共同生长 · 点图看详情推文">
@@ -2331,7 +2332,7 @@ var posterCards=Array.prototype.slice.call(posterGrid.querySelectorAll('.poster-
 posterCards.forEach(function(c){c.dataset.pid=(c.querySelector('.poster-btn').dataset.full||'').replace(/^.*\//,'').replace(/\.[^.]+$/,'');});
 var defaultPosterOrder=posterCards.map(function(c){return c.dataset.pid;});
 var reorderMode=false,dragCard=null,suppressPosterClickUntil=0;
-var POSTER_ORDER_KEY='wq-poster-order-v7'; /* v7: 2027-01-02 南洋艺脉（E1）与 TOA（E2）交换，南洋艺脉放右边，重置默认顺序 */
+var POSTER_ORDER_KEY='wq-poster-order-v8'; /* v8: 2027-01-02 沙巴 D1/D2 相邻、槟城 E1/B4 相邻（南洋艺脉移到双育前），重置默认顺序 */
 function currentPosterOrder(){return Array.prototype.map.call(posterGrid.querySelectorAll('.poster-card'),function(c){return c.dataset.pid;});}
 function isCustomPosterOrder(){return currentPosterOrder().join(',')!==defaultPosterOrder.join(',');}
 function applyPosterOrder(order){
